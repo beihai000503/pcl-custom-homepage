@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NKVD 政治委员督战队 · 第114514号决议</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    8% { opacity: 0.94; }
+    10% { opacity: 0.98; }
+    13% { opacity: 0.92; }
+    16% { opacity: 1; }
+    50% { opacity: 0.97; }
+    51% { opacity: 1; }
+    90% { opacity: 0.96; }
+    92% { opacity: 1; }
+  }
+  @keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  @keyframes blink {
+    0%, 100% { border-color: #ff3333; }
+    50% { border-color: transparent; }
+  }
+  @keyframes stamp {
+    0% { transform: rotate(-15deg) scale(3); opacity: 0; }
+    60% { transform: rotate(-15deg) scale(0.95); opacity: 0.8; }
+    80% { transform: rotate(-15deg) scale(1.05); opacity: 0.9; }
+    100% { transform: rotate(-15deg) scale(1); opacity: 0.75; }
+  }
+  @keyframes alarm {
+    0%, 100% { background-color: #cc0000; }
+    50% { background-color: #8b0000; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  body {
+    background: #0a0a0a;
+    color: #e0d5c0;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    animation: flicker 8s infinite;
+  }
+
+  /* Scanlines overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.15) 0px,
+      rgba(0,0,0,0.15) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* CRT vignette */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%);
+    pointer-events: none;
+    z-index: 998;
+  }
+
+  .document {
+    width: 820px;
+    background: #1a1510;
+    border: 6px solid #8b0000;
+    padding: 48px 56px;
+    position: relative;
+    z-index: 1;
+    box-shadow:
+      0 0 0 2px #4a0000,
+      0 0 0 8px #1a1510,
+      0 0 0 10px #6b0000,
+      0 20px 60px rgba(139,0,0,0.3);
+  }
+
+  /* Classified header bar */
+  .classified-bar {
+    position: absolute;
+    top: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #cc0000;
+    color: #1a1510;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    padding: 6px 40px;
+    font-family: 'Space Mono', monospace;
+    white-space: nowrap;
+    border: 2px solid #4a0000;
+  }
+
+  /* Hammer & Sickle */
+  .emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .emblem svg {
+    width: 64px;
+    height: 64px;
+    fill: #cc0000;
+    filter: drop-shadow(0 0 10px rgba(204,0,0,0.5));
+  }
+  .emblem-line {
+    height: 2px;
+    flex: 1;
+    background: linear-gradient(to right, transparent, #8b0000, transparent);
+  }
+
+  /* Main headline */
+  .headline {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .headline h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: #cc0000;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    line-height: 1.3;
+    text-shadow: 2px 2px 0 #4a0000, 0 0 40px rgba(204,0,0,0.3);
+  }
+
+  .sub-headline {
+    text-align: center;
+    color: #cc0000;
+    font-size: 13px;
+    letter-spacing: 8px;
+    margin-bottom: 36px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* Decree document body */
+  .decree {
+    position: relative;
+    border-top: 3px double #8b0000;
+    border-bottom: 3px double #8b0000;
+    padding: 36px 0;
+    margin-bottom: 32px;
+  }
+
+  .decree-number {
+    text-align: right;
+    color: #8b6b4a;
+    font-size: 12px;
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+  }
+
+  .decree-to {
+    color: #8b6b4a;
+    font-size: 13px;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+  }
+
+  .decree-body {
+    font-size: 14px;
+    line-height: 2.2;
+    color: #c8b898;
+    letter-spacing: 0.5px;
+  }
+
+  .highlight-box {
+    background: rgba(139,0,0,0.15);
+    border-left: 4px solid #cc0000;
+    padding: 20px 24px;
+    margin: 28px 0;
+    font-size: 16px;
+    color: #ff4444;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+
+  .highlight-box .big {
+    font-size: 22px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .threat-list {
+    list-style: none;
+    margin: 24px 0;
+  }
+  .threat-list li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    color: #b89878;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .threat-list li::before {
+    content: '☭';
+    position: absolute;
+    left: 0;
+    color: #cc0000;
+    font-size: 16px;
+  }
+
+  /* Stamp */
+  .stamp-area {
+    position: relative;
+    height: 80px;
+  }
+  .stamp {
+    position: absolute;
+    right: 20px;
+    bottom: -10px;
+    border: 4px solid #cc0000;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cc0000;
+    font-weight: 900;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.3;
+    letter-spacing: 1px;
+    transform: rotate(-15deg);
+    opacity: 0.75;
+    animation: stamp 1.5s ease-out forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  /* Signature */
+  .signature {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #4a3020;
+  }
+
+  .sig-block {
+    text-align: center;
+  }
+  .sig-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #cc0000;
+    margin-bottom: 4px;
+    border-bottom: 2px solid #8b0000;
+    padding-bottom: 4px;
+    min-width: 180px;
+  }
+  .sig-title {
+    font-size: 10px;
+    color: #8b6b4a;
+    letter-spacing: 2px;
+  }
+
+  /* Alarm strip at bottom */
+  .alarm-strip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    animation: alarm 1s infinite;
+  }
+
+  /* Red stars decorative */
+  .star-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .star-row .star {
+    color: #cc0000;
+    font-size: 18px;
+    animation: float 2s ease-in-out infinite;
+  }
+  .star-row .star:nth-child(2) { animation-delay: 0.3s; }
+  .star-row .star:nth-child(3) { animation-delay: 0.6s; }
+  .star-row .star:nth-child(4) { animation-delay: 0.9s; }
+  .star-row .star:nth-child(5) { animation-delay: 1.2s; }
+
+  /* Return link */
+  .return-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 11px;
+    color: #4a3020;
+  }
+  .return-link a {
+    color: #6b4a30;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .return-link a:hover {
+    color: #cc0000;
+  }
+</style>
+</head>
+<body>
+
+<div class="document">
+  <div class="classified-bar">СОВЕРШЕННО СЕКРЕТНО · 绝密</div>
+
+  <div class="emblem">
+    <div class="emblem-line"></div>
+    <svg viewBox="0 0 100 100">
+      <path d="M45 5 L55 5 L55 30 L70 30 L70 40 L55 40 L55 55 L50 60 L45 55 L45 40 L30 40 L30 30 L45 30 Z"/>
+      <path d="M50 58 L50 90 M38 72 L62 72 M42 80 L58 80" stroke="#cc0000" stroke-width="6" fill="none"/>
+    </svg>
+    <div class="emblem-line"></div>
+  </div>
+
+  <div class="headline">
+    <h1>ПОЛИТИЧЕСКОЕ РЕШЕНИЕ<br>政治决议</h1>
+  </div>
+
+  <div class="sub-headline">НАРОДНЫЙ КОМИССАРИАТ ВНУТРЕННИХ ДЕЛ · 内务人民委员会</div>
+
+  <div class="decree">
+    <div class="decree-number">№ НКВД-114514 · КГБ-007 · CCCP-SOV.SEKRETNO</div>
+
+    <div class="decree-to">
+      致：模拟过山车模组全体用户及企图提交 Issue 之人员
+    </div>
+
+    <div class="decree-body">
+      <p>经 NKVD 政治委员督战队审查，您试图通过「问题反馈」渠道提出技术申诉的行为，已被定性为<strong style="color:#cc0000;">「对苏维埃轨道工程进度表示不满的反革命言论」</strong>。</p>
+
+      <p>根据《CCCP 轨道工程特别管制条例》第 4 条第 5 款规定：</p>
+
+      <div class="highlight-box">
+        <span class="big">« МЫ НЕ МОЖЕМ РЕШИТЬ ПРОБЛЕМУ — »</span>
+        我们无法解决问题，<br>那就解决<strong>发现问题的人</strong>。
+      </div>
+
+      <p>依据上述条例，NKVD 政治委员督战队对您做出如下处理决定：</p>
+
+      <ul class="threat-list">
+        <li>即刻发配西伯利亚第 114 号劳改营</li>
+        <li>强制参与玉米杂交育种计划（赫鲁晓夫同志亲批）</li>
+        <li>每日向科罗廖夫设计局提交一份「轨道无异常」报告</li>
+        <li>撤销一切对模组代码提出质疑的政治权利</li>
+        <li>终身不得在 Issue Tracker 留下任何非赞美性文字</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="star-row">
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+  </div>
+
+  <div class="stamp-area">
+    <div class="stamp">
+      乌拉尔军区<br>政治部<br>已批准
+    </div>
+  </div>
+
+  <div class="signature">
+    <div class="sig-block">
+      <div class="sig-name">И. В. 朱可夫</div>
+      <div class="sig-title">NKVD 政治委员督战队 · 总政委</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-name">Н. С. 赫鲁晓夫</div>
+      <div class="sig-title">玉米育种计划 · 总指挥</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-name">С. П. 科罗廖夫</div>
+      <div class="sig-title">轨道工程 · 首席设计师</div>
+    </div>
+  </div>
+
+  <div class="return-link">
+    <a href="javascript:window.close()">[ 服从判决，关闭本页 ]</a>
+  </div>
+
+  <div class="alarm-strip"></div>
+</div>
+
+</body>
+</html>
